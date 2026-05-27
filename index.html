@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-label="Movie Library logo">
+            <rect x="6" y="8" width="36" height="32" rx="10" stroke="currentColor" stroke-width="3" fill="none"></rect>
+            <path d="M16 8v32M32 8v32M6 18h36M6 30h36" stroke="currentColor" stroke-width="3"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h1>Movie Library</h1>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
+    </header>
+
+    <main id="main-content" class="layout">
+      <section class="panel hero-panel">
+        <div>
+          <p class="eyebrow">API + Flask</p>
+          <h2>Gerencie sua biblioteca de filmes com um CRUD simples</h2>
+          <p class="hero-text">Cadastre, edite, filtre e remova filmes consumindo uma API Flask conectada ao PostgreSQL.</p>
+        </div>
+        <div class="api-config">
+          <label for="apiBaseUrl">URL da API</label>
+          <div class="config-row">
+            <input id="apiBaseUrl" type="url" placeholder="https://seu-backend.onrender.com">
+            <button id="saveApiUrl" class="btn btn-primary" type="button">Conectar</button>
+          </div>
+          <small>Defina a URL pública do backend publicado no Render.</small>
+        </div>
+      </section>
+
+      <section class="grid-columns">
+        <article class="panel form-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Cadastro</p>
+              <h2 id="formTitle">Novo filme</h2>
+            </div>
+            <button id="cancelEdit" class="btn btn-ghost hidden" type="button">Cancelar edição</button>
+          </div>
+
+          <form id="movieForm" class="movie-form">
+            <input type="hidden" id="movieId">
+
+            <label>
+              Título
+              <input id="title" name="title" type="text" required>
+            </label>
+
+            <label>
+              Diretor
+              <input id="director" name="director" type="text" required>
+            </label>
+
+            <div class="inline-fields">
+              <label>
+                Gênero
+                <input id="genre" name="genre" type="text" required>
+              </label>
+
+              <label>
+                Ano
+                <input id="year" name="year" type="number" min="1888" max="2100" required>
+              </label>
+            </div>
+
+            <div class="inline-fields">
+              <label>
+                Nota
+                <input id="rating" name="rating" type="number" min="0" max="10" step="0.1" required>
+              </label>
+
+              <label>
+                Poster URL
+                <input id="poster_url" name="poster_url" type="url">
+              </label>
+            </div>
+
+            <label>
+              Sinopse
+              <textarea id="synopsis" name="synopsis" rows="4"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Salvar filme</button>
+              <button class="btn btn-secondary" type="reset">Limpar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel list-panel">
+          <div class="section-heading mobile-stack">
+            <div>
+              <p class="eyebrow">Coleção</p>
+              <h2>Filmes cadastrados</h2>
+            </div>
+            <div class="toolbar">
+              <input id="searchInput" type="search" placeholder="Buscar por título, diretor ou gênero">
+              <button id="refreshButton" class="btn btn-secondary" type="button">Atualizar</button>
+            </div>
+          </div>
+
+          <div id="statusMessage" class="status-message"></div>
+          <div id="moviesGrid" class="movies-grid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
